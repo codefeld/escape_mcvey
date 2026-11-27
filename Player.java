@@ -14,7 +14,7 @@ public class Player {
         this.setGpa(3.0 / ifHard);
         this.setHappiness(30 / ifHard);
         this.inventory = new Item[ITEM_TYPES];
-        this.studyNotes = new ArrayList<>();
+        //this.studyNotes = new ArrayList<>();
     }
 
     

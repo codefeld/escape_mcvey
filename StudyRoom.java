@@ -16,8 +16,8 @@ public class StudyRoom extends Room{
 
     @Override
     public void runRoom(Player player) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'runRoom'");
+        // Implement
+        System.out.println("A study Room. Please implement me :(");
     }
 
 }

@@ -28,6 +28,7 @@ public class Question {
     public Question(String quest, int id, int correct) {
         this.id = id;
         setQuestiontext(quest);
+        this.answers = new ArrayList<String>();
         setCorrectAnswer(correct);
     }
 
