@@ -41,8 +41,10 @@ public class BossRoom extends CombatRoom {
             System.out.println("It's time for question " + (questionNum + 1) + ".");
             displayMessage(this.getExam().getQuestion(questionNum));
 
+            askForHint(questionNum);
+
             // Answer the question
-            System.out.println("Enter your answer as either \'1\', \'2\', or \'3\': ");
+            System.out.println("Enter your answer as either \'1\', \'2\', \'3\', etc., etc.: ");
             // Double check if use PlayerINput.makeChoice() or object like I did here
             boolean correct = this.getExam().getQuestion(questionNum).answerQuestion(PlayerInput.makeChoice(3));
 

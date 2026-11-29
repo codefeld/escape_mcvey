@@ -5,6 +5,7 @@ public class Question {
     private String questionText;
     private int id;
     private int numOptions;
+    private String hint;
 
     // The 3 potential answers
     // private String answer1;
@@ -25,18 +26,19 @@ public class Question {
      * @param id The question ID
      * @param correct The correct answer number (starting at 1)
      */
-    public Question(String quest, int id, int correct) {
+    public Question(String quest, int id, int correct, String h) {
         this.id = id;
         setQuestiontext(quest);
         this.answers = new ArrayList<String>();
         setCorrectAnswer(correct);
+        setHint(h);
     }
 
     /**
      * The empty constructor
      */
     public Question(int id) {
-        this("", id, 1);
+        this("", id, 1, "");
     }
 
     // Methods
@@ -54,6 +56,7 @@ public class Question {
         int num = 1;
         for (String stri : answers) {
             str += String.format("\n%d. %s ", num, stri);
+            num++;
         }
         return str;
     }
@@ -113,6 +116,14 @@ public class Question {
 
     public int getID() {
         return this.id;
+    }
+
+    public String getHint() {
+        return this.hint;
+    }
+
+    public void setHint(String h) {
+        this.hint = h;
     }
 
 }
