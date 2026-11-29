@@ -12,13 +12,13 @@ public class CombatRoom extends Room{
         q.addAnswerOption("54");
         q.addAnswerOption("20");
         Question q2 = new Question("What year is it?", 2, 2);
-        q.addAnswerOption("1776");
-        q.addAnswerOption("2026");
-        q.addAnswerOption("1812");
+        q2.addAnswerOption("1776");
+        q2.addAnswerOption("2026");
+        q2.addAnswerOption("1812");
         Question q3 = new Question("Who is the professor?", 3, 1);
-        q.addAnswerOption("Kaylynn Borror");
-        q.addAnswerOption("Kaylynn Boring");
-        q.addAnswerOption("Katelynn Border");
+        q3.addAnswerOption("Kaylynn Borror");
+        q3.addAnswerOption("Kaylynn Boring");
+        q3.addAnswerOption("Katelynn Border");
         Exam e = new Exam("file");
         e.addQuestion(q);
         e.addQuestion(q2);
@@ -68,10 +68,10 @@ public class CombatRoom extends Room{
 
             if(correct) {
                 System.out.println("That's correct, smarty pants!\n");
-                //player.setGPA(player.getGPA() + 0.25f);  
+                player.setGpa(player.getGpa() + 0.2f);  
             } else {
                 System.out.println("That's wrong, dumb, dumb!\n");
-                //player.changeGPA(player.getGPA() - 0.25f);
+                player.setGpa(player.getGpa() - 0.2f);
             }
 
             // Move to next question

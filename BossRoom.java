@@ -48,10 +48,10 @@ public class BossRoom extends CombatRoom {
 
             if(correct) {
                 System.out.println("That's correct, my most wondrous pupil!\n");
-                //player.setGPA(player.getGPA() + 0.25f);  
+                player.setGpa(player.getGpa() + 0.35f);  
             } else {
                 System.out.println("That's wrong, you failure of a student!\n");
-                //player.changeGPA(player.getGPA() - 0.25f);
+                player.setGpa(player.getGpa() - 0.35f);
             }
 
             // Move to next question
@@ -64,7 +64,7 @@ public class BossRoom extends CombatRoom {
 
         System.out.println("You completed the exam! Professor " + this.getBossName() + " has been defeated!");
         System.out.println("You gained " + this.getCreditHours()  + " credit hours!");
-        //player.setCreditHours(player.getCreditHours() + this.getCreditHours);
+        player.setCreditHours(player.getCreditHours() + this.getCreditHours());
     }
 
     // Getters and Setters
