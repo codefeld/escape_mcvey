@@ -22,13 +22,14 @@ public class Question {
     /**
      * The constructor that initializes all isntance properties as specified
      * @param quest The question to be asked
-     * @param answers The question asnwers
      * @param id The question ID
      * @param correct The correct answer number (starting at 1)
+     * @param h The study note hint
      */
     public Question(String quest, int id, int correct, String h) {
         this.id = id;
         setQuestiontext(quest);
+        // Call method to add answer options
         this.answers = new ArrayList<String>();
         setCorrectAnswer(correct);
         setHint(h);
