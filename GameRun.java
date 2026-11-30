@@ -1,19 +1,22 @@
 import java.util.*;
 
 public class GameRun {
-    public static void main(String args[]){
+    public static void main(String args[]) {
         intro();
         Player p = chooseDifficulty();
         Base.reset();
-        String[] flavorText = createTextArray();
-        int textNum = 0;
-        ArrayList<Room> currentFloor = Base.addFloor();
-        for(Room r: currentFloor){
-            r.runRoom(p);
-            // Display flavor text after room
-            if(textNum > -1 && textNum < flavorText.length) {
-                System.out.println(flavorText[textNum]);
-                textNum++;
+        for (int i = 0; i < 3; i++) {
+
+            String[] flavorText = createTextArray();
+            int textNum = 0;
+            ArrayList<Room> currentFloor = Base.addFloor();
+            for (Room r : currentFloor) {
+                r.runRoom(p);
+                // Display flavor text after room
+                if (textNum > -1 && textNum < flavorText.length) {
+                    System.out.println(flavorText[textNum]);
+                    textNum++;
+                }
             }
         }
 
@@ -27,7 +30,8 @@ public class GameRun {
         System.out.println("It's a bright and sunny day in August. It's your first day at Miami University!");
         System.out.println("On the horizon, you see a peculiar red brick building with large windows.");
         System.out.println("\nIt's the McVey Data Science Center!\n");
-        System.out.println("You've got one goal. You need to escape this dreaded building so you can graduate on time.");
+        System.out
+                .println("You've got one goal. You need to escape this dreaded building so you can graduate on time.");
     }
 
     // Set the player difficulty while creating the Player Object
@@ -39,7 +43,7 @@ public class GameRun {
 
         int choice = 0;
         // Get player input for difficulty
-        while(choice == 0) {
+        while (choice == 0) {
             try {
                 choice = PlayerInput.makeChoice(0);
                 if (choice < 1 || choice > 2) {
@@ -51,12 +55,12 @@ public class GameRun {
             } finally {
                 PlayerInput.clear();
             }
-            
+
         }
 
         // Create player object wuth slected difficulty
         Player p;
-        if(choice == 1) {
+        if (choice == 1) {
             p = new Player(false);
             System.out.println("Normal mode selected!");
         } else {
@@ -69,8 +73,9 @@ public class GameRun {
 
     // Flavor text for the successful end of the game
     public static void outro() {
-        
-        System.out.println("Miami red ballloons flood the halls as excited students spill out from each and every floor.");
+
+        System.out.println(
+                "Miami red ballloons flood the halls as excited students spill out from each and every floor.");
         System.out.println("It's May and your last exam is over.");
         System.out.println("You did it! You graduated and escaped from McVey!");
 

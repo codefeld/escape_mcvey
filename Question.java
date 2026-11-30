@@ -26,7 +26,7 @@ public class Question {
      * @param id The question ID
      * @param correct The correct answer number (starting at 1)
      */
-    public Question(String quest, int id, int correct, String h) {
+    public Question(String quest, String id, String correct, String h) {
         this.id = id;
         setQuestiontext(quest);
         this.answers = new ArrayList<String>();
