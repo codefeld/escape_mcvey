@@ -28,9 +28,12 @@ public class StudyRoom extends Room{
     }
 
     private void study() {
+        System.out.println("Studying....");
+        System.out.println("(-1 happiness)");
         player.setHappiness(player.getHappiness() - 1);
         player.addStudyNote();
-
+        player.addStudyNote();
+        System.out.println("Done! ");
     }
 
     @Override
@@ -43,6 +46,7 @@ public class StudyRoom extends Room{
         if (canStudy()) {
             study();
         }
+        System.out.println("You exit the study room, into McVey.");
     }
 
 }
