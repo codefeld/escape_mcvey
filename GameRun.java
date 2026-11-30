@@ -5,19 +5,18 @@ public class GameRun {
         intro();
         Player p = chooseDifficulty();
         Base.reset();
-        for (int i = 0; i < 3; i++) {
-
-            String[] flavorText = createTextArray();
-            int textNum = 0;
-            ArrayList<Room> currentFloor = Base.addFloor();
-            for (Room r : currentFloor) {
-                r.runRoom(p);
-                // Display flavor text after room
-                if (textNum > -1 && textNum < flavorText.length) {
-                    System.out.println(flavorText[textNum]);
-                    textNum++;
-                }
+        String[] flavorText = createTextArray();
+        int textNum = 0;
+        ArrayList<Room> currentFloor = Base.addFloor();
+        for(Room r: currentFloor){
+            r.runRoom(p);
+            p.displayStats();
+            // Display flavor text after room
+            if(textNum > -1 && textNum < flavorText.length) {
+                System.out.println(flavorText[textNum]);
+                textNum++;
             }
+
         }
 
         outro();
@@ -42,21 +41,7 @@ public class GameRun {
         System.out.println("Type 1 or 2 to choose?");
 
         int choice = 0;
-        // Get player input for difficulty
-        while (choice == 0) {
-            try {
-                choice = PlayerInput.makeChoice(0);
-                if (choice < 1 || choice > 2) {
-                    throw new Exception();
-                }
-            } catch (Exception e) {
-                choice = 0;
-                System.out.println("Oops. You made an invalid input. Type 1 or 2 to make a choice again.");
-            } finally {
-                PlayerInput.clear();
-            }
-
-        }
+        choice = PlayerInput.makeChoice(2);
 
         // Create player object wuth slected difficulty
         Player p;

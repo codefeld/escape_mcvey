@@ -1,5 +1,4 @@
 public class StudyRoom extends Room{
-    boolean vacant;
     int floor;
     Player player;
     
@@ -8,9 +7,11 @@ public class StudyRoom extends Room{
          this.floor = floor;
     }
 
-    public boolean canStudy() {
-        if (!vacant) {
-            System.out.println("This study room is occupied.");
+    private boolean canStudy() {
+        if (player.getHappiness() < 2) {
+            System.out.println("Ugh, this study room is occupied.");
+            System.out.println("(Increase your happiness before studying)");
+            return false;
         } else {
             switch (floor) {
                 case 1: System.out.println("The study room is empty.");
@@ -19,18 +20,20 @@ public class StudyRoom extends Room{
                 case 3: System.out.println("You find sheet of paper hidden under a chair...");
                     System.out.println("Looks like a clean set of notes.");
                     System.out.println("Sweet, its for that one class!");
-                    player.addItem(1);
+                    player.addStudyNote();
             } 
             System.out.println();
         }
-        return vacant;
-        
+        return true;
     }
-    // Idea: stack study-buff, pop over time
-    public void pushStudy(int times) {
-        // System.out.println("");
-        // System.out.println("Caution: you only have time for 1 study room session per floor");
-        
+
+    private void study() {
+        System.out.println("Studying....");
+        System.out.println("(-1 happiness)");
+        player.setHappiness(player.getHappiness() - 1);
+        player.addStudyNote();
+        player.addStudyNote();
+        System.out.println("Done! ");
     }
 
     @Override
@@ -40,8 +43,10 @@ public class StudyRoom extends Room{
 
     @Override
     public void runRoom(Player player) {
-        // Implement
-        System.out.println("A study Room. Please implement me :(");
+        if (canStudy()) {
+            study();
+        }
+        System.out.println("You exit the study room, into McVey.");
     }
 
 }

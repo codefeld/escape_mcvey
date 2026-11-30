@@ -1,16 +1,14 @@
 public class Player {
     protected double gpa;
     protected int happiness;
-    protected Item[] inventory; // ArrayList<Item> inventory;
     protected double creditHours;
-    final int ITEM_TYPES = 4;
+    protected int studyNotes;
 
     public Player(boolean isHard){
         int ifHard = isHard?2:1;
         this.setCreditHours(0);
         this.setGpa(3.0 / ifHard);
-        this.setHappiness(30 / ifHard);
-        this.inventory = new Item[ITEM_TYPES];
+        this.setHappiness(6 / ifHard);
     }
 
     
@@ -37,57 +35,31 @@ public class Player {
         if(this.creditHours < 0){this.creditHours = 0;}
     }
 
-    /**
-     * 
-     * @param itemID universal id corresponds to an item type
-     * 
-     */
-    public void addItem(int itemID) {
-        Item target = inventory[itemID];
-        if (target == null) {
-            inventory[itemID] = new Item();
-        } else {  
-            target.count++;
-        }
+    public void addStudyNote() {
+        studyNotes++;
+        System.out.println("(+1 study note)");
     }
 
-    /**
-     * 
-     * @param itemID universal id that corresponds to an item type
-     * @param subtract amount of given item removed. 0 to check without removing
-     * @return true if successful, false if not. 
-     */
-    public boolean removeItem(int itemID, int subtract) {
-        Item target = inventory[itemID];
-        if (target == null || target.count < subtract || target.count == 0) {
+    public boolean removeStudyNote() {
+        if (studyNotes == 0) {
+            System.out.println("You're out of study notes.");
             return false;
         }
-        target.count -= subtract;
+        studyNotes--;
+        System.out.println("(-1 study note.)");
         return true;
     }
 
-    private class Item {
-        int count;
-        public Item() {
-            count = 1;
+    public int getStudyNotes(boolean withMessage) {
+        if (withMessage) {
+            System.out.println("You have " + studyNotes + " study notes remaining.");
         }
+        return studyNotes;
     }
 
-
-    // vvv not needed atm vvv
-    /*
-    private class StudyNotes {
-        int id;
-        String[] notes;
-        public StudyNotes() {
-            description = ;
-            description.add();
-        }
-
-        public void clear() {
-            
-        }
+    public void displayStats() {
+        System.out.println("You're hanging in there!");
+        String str = String.format("GPA: %.2f\nHappiness: %d\nCreditHours: %f\nStudy Notes: %d\n", this.getGpa(), this.getHappiness(), this.creditHours, this.studyNotes);
+        System.out.println(str);
     }
-    */
-
 }

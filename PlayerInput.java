@@ -9,8 +9,26 @@ public class PlayerInput {
     }
 
     // Temporary Method, make decison later
-    public static int makeChoice(int choice) {
-        return sc.nextInt();
+    public static int makeChoice(int numChoices) {
+        boolean keepGoing = true;
+        int num = 0;
+        while (keepGoing) {
+            try {
+                num = sc.nextInt();
+                if(num > numChoices || num <= 0) {
+                    throw new Exception();
+                }
+                keepGoing = false;
+            } catch (Exception e) {
+                System.out.println("Oops. That's not an option. Try entering an integer number.");
+            } finally {
+                sc.nextLine();
+            }
+        }
+
+        return num;
+        
+       
     }
 
     public static void clear() {
