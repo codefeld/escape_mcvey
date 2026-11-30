@@ -9,8 +9,9 @@ public class StudyRoom extends Room{
     }
 
     public boolean canStudy() {
-        if (!vacant) {
-            System.out.println("This study room is occupied.");
+        if (player.getHappiness() < 2) {
+            System.out.println("Ugh, this study room is occupied.");
+            System.out.println("Increase your happiness before studying");
         } else {
             switch (floor) {
                 case 1: System.out.println("The study room is empty.");
@@ -19,17 +20,15 @@ public class StudyRoom extends Room{
                 case 3: System.out.println("You find sheet of paper hidden under a chair...");
                     System.out.println("Looks like a clean set of notes.");
                     System.out.println("Sweet, its for that one class!");
-                    player.addItem(1);
+                    player.addStudyNote();
             } 
             System.out.println();
         }
         return vacant;
-        
     }
     // Idea: stack study-buff, pop over time
     public void pushStudy(int times) {
-        // System.out.println("");
-        // System.out.println("Caution: you only have time for 1 study room session per floor");
+        player.setHappiness(player.getHappiness() - 1);
         
     }
 
@@ -41,6 +40,7 @@ public class StudyRoom extends Room{
     @Override
     public void runRoom(Player player) {
         // Implement
+        canStudy();
         System.out.println("A study Room. Please implement me :(");
     }
 
