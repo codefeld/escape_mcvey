@@ -8,7 +8,7 @@ public class Player {
         int ifHard = isHard?2:1;
         this.setCreditHours(0);
         this.setGpa(3.0 / ifHard);
-        this.setHappiness(30 / ifHard);
+        this.setHappiness(6 / ifHard);
     }
 
     
@@ -55,5 +55,11 @@ public class Player {
             System.out.println("You have " + studyNotes + " study notes remaining.");
         }
         return studyNotes;
+    }
+
+    public void displayStats() {
+        System.out.println("You're hanging in there!");
+        String str = String.format("GPA: %.2f\nHappiness: %d\nCreditHours: %f\nStudy Notes: %d\n", this.getGpa(), this.getHappiness(), this.creditHours, this.studyNotes);
+        System.out.println(str);
     }
 }

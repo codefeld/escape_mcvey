@@ -10,11 +10,13 @@ public class GameRun {
         ArrayList<Room> currentFloor = Base.addFloor();
         for(Room r: currentFloor){
             r.runRoom(p);
+            p.displayStats();
             // Display flavor text after room
             if(textNum > -1 && textNum < flavorText.length) {
                 System.out.println(flavorText[textNum]);
                 textNum++;
             }
+
         }
 
         outro();
