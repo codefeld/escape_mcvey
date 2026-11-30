@@ -12,4 +12,8 @@ public class PlayerInput {
     public static int makeChoice(int choice) {
         return sc.nextInt();
     }
+
+    public static void clear() {
+        sc.nextLine();
+    }
 }

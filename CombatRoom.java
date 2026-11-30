@@ -7,9 +7,18 @@ public class CombatRoom extends Room{
     }
 
     public CombatRoom() {
-        Question q = new Question("How old am I?", "12", "54", "20", 3);
-        Question q2 = new Question("What year is it?", "1776", "2026", "1812", 2);
-        Question q3 = new Question("Who is the professor?", "Kaylynn Borror", "Kaylynn Boring", "Katelynn Border", 1);
+        Question q = new Question("How old am I?", 1, 3, "Think college kids.");
+        q.addAnswerOption("12");
+        q.addAnswerOption("54");
+        q.addAnswerOption("20");
+        Question q2 = new Question("What year is it?", 2, 2, "High as the sky");
+        q2.addAnswerOption("1776");
+        q2.addAnswerOption("2026");
+        q2.addAnswerOption("1812");
+        Question q3 = new Question("Who is the professor?", 3, 1, "Check spelling");
+        q3.addAnswerOption("Kaylynn Borror");
+        q3.addAnswerOption("Kaylynn Boring");
+        q3.addAnswerOption("Katelynn Border");
         Exam e = new Exam("file");
         e.addQuestion(q);
         e.addQuestion(q2);
@@ -51,18 +60,20 @@ public class CombatRoom extends Room{
             // Display the question
             System.out.println("It's time for question " + (questionNum + 1) + ".");
             displayMessage(exam.getQuestion(questionNum));
+            
+            askForHint(questionNum);
 
             // Answer the question
-            System.out.println("Enter your answer as either \'1\', \'2\', or \'3\': ");
+            System.out.println("Enter your question answer as either \'1\', \'2\',\'3\', etc., etc. : ");
             // Double check if use PlayerINput.makeChoice() or object like I did here
             boolean correct = exam.getQuestion(questionNum).answerQuestion(PlayerInput.makeChoice(3));
 
             if(correct) {
                 System.out.println("That's correct, smarty pants!\n");
-                //player.setGPA(player.getGPA() + 0.25f);  
+                player.setGpa(player.getGpa() + 0.2f);  
             } else {
                 System.out.println("That's wrong, dumb, dumb!\n");
-                //player.changeGPA(player.getGPA() - 0.25f);
+                player.setGpa(player.getGpa() - 0.2f);
             }
 
             // Move to next question
@@ -74,7 +85,20 @@ public class CombatRoom extends Room{
         System.out.println("You completed the exam! Time to leave.");
     }
 
-    
+    public void askForHint(int questionNum) {
+        // if(player.getItemSize() > 0) {
+
+        System.out.println("Would you like to use a study note?");
+        System.out.println("Type 1 for yes and 2 for no.");
+        int note = PlayerInput.makeChoice(2);
+        if(note == 1) {
+            System.out.println("You open your study note. It says...");
+            System.out.println(exam.getQuestion(questionNum).getHint());
+        } else {
+            System.out.println("You're too smart for a hint.");
+        }
+        // }
+    }
 
     // Getters and Setters
 
