@@ -1,7 +1,9 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class PlayerInput {
     static Scanner sc = new Scanner(System.in);
+    static Random ran = new Random();
 
     public static String askInput(String displayQuestion) {
         System.out.println(displayQuestion);
@@ -44,5 +46,9 @@ public class PlayerInput {
             }
         }
         return false;
+    }
+
+    public static int getRandom(int range) {
+        return ran.nextInt(0, range);
     }
 }
