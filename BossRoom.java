@@ -45,8 +45,10 @@ public class BossRoom extends CombatRoom {
         int quipNum = 0;
 
         // Intro messages
-        System.out.println("\nYou entered " + this.getName() + "!");
+        System.out.println("*************************************");
+        System.out.println("\nYou entered a boss room!");
         System.out.println("Professor " + this.getBossName() + " awaits you. Learn or be expelled!");
+        System.out.println("*************************************");
         
         
         // Loop until every questions has been answered

@@ -10,8 +10,8 @@ public class GameRun {
         while (lose(p) == false) {
             ArrayList<Room> floor1 = Base.addFloor();
             BossRoom b1 = new BossRoom();
-            //b1.setBossName("Mr. Trickster");
-            //floor1.add()
+            b1.setBossName("Mr. Trickster");
+            floor1.add(b1);
             for(Room r: floor1){
                 r.runRoom(p);
                 p.displayStats();
@@ -33,6 +33,9 @@ public class GameRun {
             }
             beatFloor(1);
             ArrayList<Room> floor2 = Base.addFloor();
+            BossRoom b2 = new BossRoom();
+            b2.setBossName("Dr. Datastructure");
+            floor2.add(b2);
             for(Room r: floor2){
                 r.runRoom(p);
                 p.displayStats();
@@ -53,6 +56,9 @@ public class GameRun {
             }
             beatFloor(2);
             ArrayList<Room> floor3 = Base.addFloor();
+            BossRoom b3 = new BossRoom();
+            b3.setBossName("Kaylynn Borror");
+            floor3.add(b3);
             for(Room r: floor3){
                 r.runRoom(p);
                 p.displayStats();
@@ -140,12 +146,12 @@ public class GameRun {
 
     public static String[] createTextArray() {
         String[] arr = new String[6];
-        arr[0] = "Hmm. That was a tricky one";
-        arr[1] = "Technology. T E C H N O L O G Y. So... much... technology.";
-        arr[2] = "McVey, more like McBoring. Am I right?";
-        arr[3] = "This actually ain't so ba dafter all";
-        arr[4] = "This Data Science Building has a really great structure. A data structure if you will!";
-        arr[5] = "Wow. Kaylynn Borror is such an awesome professor!";
+        arr[0] = "\nHmm. That was a tricky one\n";
+        arr[1] = "\nTechnology. T E C H N O L O G Y. So... much... technology.\n";
+        arr[2] = "\nMcVey, more like McBoring. Am I right?\n";
+        arr[3] = "\nThis actually ain't so bad after all.\n";
+        arr[4] = "\nThis Data Science Building has a really great structure. A data structure if you will!\n";
+        arr[5] = "\nWow. Kaylynn Borror is such an awesome professor!\n";
 
         return arr;
     }

@@ -48,6 +48,8 @@ public class StudyRoom extends Room{
 
     @Override
     public void runRoom(Player player) {
+        System.out.println("|-----------------------------------|");
+        
         if (canStudy(player)) {
             study(player);
         }

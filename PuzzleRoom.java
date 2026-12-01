@@ -86,6 +86,7 @@ public class PuzzleRoom extends Room {
 
 	@Override
 	public void runRoom(Player player) {
+		System.out.println("|-----------------------------------|");
 
 		int randomNum1 = (int)(Math.random() * allOptions.size());
 		PuzzleOption scenarioOption1 = allOptions.get(randomNum1);

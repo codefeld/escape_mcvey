@@ -78,6 +78,8 @@ public class CombatRoom extends Room{
      */
     @Override
     public void runRoom(Player player) {
+
+        System.out.println("|-----------------------------------|");
         // Question # that player is on
         int questionNum = 0;
 
