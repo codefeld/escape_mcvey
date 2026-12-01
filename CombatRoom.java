@@ -46,13 +46,14 @@ public class CombatRoom extends Room{
     }
 
     public CombatRoom(int type) {
-        super(1, 6, "Combat Room");
+        super(1, 40, "Combat Room");
         setExam(new Exam());
         ArrayList<Question> quests =  readFile(type);
         //System.out.println("Quest list size: " + quests.size());
         Random r = new Random();
         for (int i = 0; i < 4; i++) {
-            this.getExam().addQuestion(quests.get(r.nextInt(quests.size())));
+            //this.getExam().addQuestion(quests.get(r.nextInt(quests.size())));
+            this.getExam().addQuestion(quests.get(PlayerInput.getRandom(quests.size())));
             //this.getExam().addQuestion(quests.get(0));
         }
     }
@@ -84,7 +85,7 @@ public class CombatRoom extends Room{
         int questionNum = 0;
 
         // Intro messages
-        System.out.println("\nYou entered " + this.getName() + "!");
+        System.out.println("You entered " + this.getName() + "!");
         System.out.println("An exam awaits you.\n");
         
         // Loop until every questions has been answered
