@@ -7,19 +7,63 @@ public class GameRun {
         Base.reset();
         String[] flavorText = createTextArray();
         int textNum = 0;
-        ArrayList<Room> currentFloor = Base.addFloor();
-        for(Room r: currentFloor){
-            r.runRoom(p);
-            p.displayStats();
-            // Display flavor text after room
-            if(textNum > -1 && textNum < flavorText.length) {
-                System.out.println(flavorText[textNum]);
-                textNum++;
+        while (lose(p) == false) {
+            ArrayList<Room> floor1 = Base.addFloor();
+            for(Room r: floor1){
+                r.runRoom(p);
+                p.displayStats();
+                // Display flavor text after room
+                if(textNum > -1 && textNum < flavorText.length) {
+                    System.out.println(flavorText[textNum]);
+                    textNum++;
+                }
+                // Check if lost game
+                if (lose(p)) {
+                    break;
+                }
             }
-
+            // Break out of game loop if lost
+            if (lose(p)) {
+                break;
+            }
+            beatFloor(1);
+            ArrayList<Room> floor2 = Base.addFloor();
+            for(Room r: floor2){
+                r.runRoom(p);
+                p.displayStats();
+                // Display flavor text after room
+                if(textNum > -1 && textNum < flavorText.length) {
+                    System.out.println(flavorText[textNum]);
+                    textNum++;
+                }
+                // Check if lost game
+                if (lose(p)) {
+                    break;
+                }
+            }
+            if (lose(p)) {
+                break;
+            }
+            beatFloor(2);
+            ArrayList<Room> floor3 = Base.addFloor();
+            for(Room r: floor3){
+                r.runRoom(p);
+                p.displayStats();
+                // Display flavor text after room
+                if(textNum > -1 && textNum < flavorText.length) {
+                    System.out.println(flavorText[textNum]);
+                    textNum++;
+                }
+                // Check if lost game
+                if (lose(p)) {
+                    break;
+                }
+            }
+            if (lose(p)) {
+                break;
+            }
+            outro();
         }
-
-        outro();
     }
 
     // ---- Flavor Text methods ----
@@ -56,6 +100,17 @@ public class GameRun {
         return p;
     }
 
+    public static boolean lose(Player p) {
+        if (p.getGpa() <= 1.5) {
+            System.out.println("I have bad news. You have neglected your GPA and it has reached " + String.valueOf(p.getGpa()) + ". As a result of having such low GPA, you have been expelled from Miami University.");
+            return true;
+        } else if (p.getHappiness() <= 0) {
+            System.out.println("I have bad news. You have neglected your happiness and it has reached a level of " + String.valueOf(p.getHappiness()) + ". As a result, you are too depressed to carry on with your studies and spend the rest of your days moping in misery.");
+            return true;
+        }
+        return false;
+    }
+
     // Flavor text for the successful end of the game
     public static void outro() {
 
@@ -76,5 +131,16 @@ public class GameRun {
         arr[5] = "Wow. Kaylynn Borror is such an awesome professor!";
 
         return arr;
+    }
+
+    public static void beatFloor(int floorNum) {
+        if (floorNum == 1) {
+            System.out.println("You've made it through the first floor! It definitely won't get harder from here...");
+            System.out.println("Welcome to the second floor, where you get to do it all over again but it's trickier!");
+        }
+        else if (floorNum == 2) {
+            System.out.println("You conquered the second floor! Let's see if you can keep it up for one last floor...");
+            System.out.println("Welcome to the third floor, you've almost graduated from Miami!");
+        }
     }
 }
