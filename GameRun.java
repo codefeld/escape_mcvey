@@ -20,6 +20,8 @@ public class GameRun {
                 // Check if lost game
                 if (lose(p)) {
                     break;
+                } else {
+                    display(p);
                 }
             }
             // Break out of game loop if lost
@@ -39,6 +41,8 @@ public class GameRun {
                 // Check if lost game
                 if (lose(p)) {
                     break;
+                } else {
+                    display(p);
                 }
             }
             if (lose(p)) {
@@ -57,6 +61,8 @@ public class GameRun {
                 // Check if lost game
                 if (lose(p)) {
                     break;
+                } else {
+                    display(p);
                 }
             }
             if (lose(p)) {
@@ -111,12 +117,20 @@ public class GameRun {
         return false;
     }
 
+    public static void display(Player p) {
+        System.out.println("Your current stats are as follows:");
+        System.out.println("GPA: " + String.valueOf(p.getGpa()));
+        System.out.println("Happiness: " + String.valueOf(p.getHappiness()));
+        System.out.println("Credit Hours: " + String.valueOf(p.getCreditHours()));
+    }
+
     // Flavor text for the successful end of the game
     public static void outro() {
 
         System.out.println(
                 "Miami red ballloons flood the halls as excited students spill out from each and every floor.");
         System.out.println("It's May and your last exam is over.");
+        System.out.println("You have earned three credit hours, the amount needed to graduate!");
         System.out.println("You did it! You graduated and escaped from McVey!");
 
     }
