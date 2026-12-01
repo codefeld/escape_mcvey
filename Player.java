@@ -7,7 +7,7 @@ public class Player {
     public Player(boolean isHard){
         int ifHard = isHard?2:1;
         this.setCreditHours(0);
-        this.setGpa(3.0 / ifHard);
+        this.setGpa(3.5 / ifHard);
         this.setHappiness(6 / ifHard);
     }
 

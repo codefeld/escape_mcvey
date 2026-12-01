@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Random;
+
 public class BossRoom extends CombatRoom {
     private String bossName;
     private String[] quips;
@@ -15,6 +18,10 @@ public class BossRoom extends CombatRoom {
             "Honestly, it's better than whatever those \"jokes\" were supposed to be."};
         this.quips = arr;
         
+    }
+
+    public BossRoom() {
+        super(2);
     }
 
     /**    

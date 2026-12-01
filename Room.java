@@ -23,8 +23,8 @@ public abstract class Room {
      * - @param n The name of the room
      */
 
-    // 0 - Combat
-    // 1 - Boss
+    // 1 - Combat
+    // 2 - Boss
     protected ArrayList<Question> readFile(int roomType) {
         ArrayList<String> fileContent = new ArrayList<>();
         ArrayList<Question> ret = new ArrayList<Question>();

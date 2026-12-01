@@ -30,19 +30,31 @@ public class CombatRoom extends Room{
         this(1, 0, "Mysterious Room", e);
     }
 
-    // 0 - Combat
-    // 1 - Boss
+    // 1 - Combat
+    // 2 - Boss
     public CombatRoom() {
-        super(0, 6, "Combat Room");
+        // super(1, 6, "Combat Room");
+        // setExam(new Exam());
+        // ArrayList<Question> quests =  readFile(2);
+        // System.out.println("Quest list size: " + quests.size());
+        // Random r = new Random();
+        // for (int i = 0; i < 4; i++) {
+        //     this.getExam().addQuestion(quests.get(r.nextInt(quests.size())));
+        //     //this.getExam().addQuestion(quests.get(0));
+        // }
+        this(1);
+    }
+
+    public CombatRoom(int type) {
+        super(1, 6, "Combat Room");
         setExam(new Exam());
-        ArrayList<Question> quests =  readFile(0);
+        ArrayList<Question> quests =  readFile(type);
+        System.out.println("Quest list size: " + quests.size());
         Random r = new Random();
         for (int i = 0; i < 4; i++) {
-            this.getExam().addQuestion(quests.get(r.nextInt(quests.size() - 1)));
+            this.getExam().addQuestion(quests.get(r.nextInt(quests.size())));
             //this.getExam().addQuestion(quests.get(0));
         }
-
-
     }
 
     // Methods
@@ -82,7 +94,7 @@ public class CombatRoom extends Room{
             askForHint(questionNum, player);
 
             // Answer the question
-            System.out.println("Enter your question answer as either \'1\', \'2\',\'3\', etc., etc. : ");
+            System.out.println("Enter your question answer as either \'1\', \'2\',\'3\', etc.: ");
             // Double check if use PlayerINput.makeChoice() or object like I did here
             boolean correct = exam.getQuestion(questionNum).answerQuestion(PlayerInput.makeChoice(3));
 
