@@ -3,3 +3,26 @@
 //2-746899669~Hello World?~XPOSSIBLE_ANSWERSX~Hello?~World?~Hi!~How are you?~Good!~XCORRECT_ANSWERSX~2~N/A~
 2-417145508~What is Professor Borror's middle initial?~XPOSSIBLE_ANSWERSX~M|N|Q|T|~XCORRECT_ANSWERSX~2~I think Not a soul  would Never guess this iNitial~
 1-1043959357~To be or not to be, that is the...~XPOSSIBLE_ANSWERSX~Conundrum|Question|Election|Commitment|~XCORRECT_ANSWERSX~2~The QUEST for an answer begins~
+1-1524490295~What number is this class?~XPOSSIBLE_ANSWERSX~201|251|231|171|~XCORRECT_ANSWERSX~0~Middle zero??? Proceeded by one???~
+1-267183424~What is the full name of this building?~XPOSSIBLE_ANSWERSX~McVey Data Center|McVay Data Science Building|McVey Center of Data Science|McVey Data Science Building|~XCORRECT_ANSWERSX~3~Something about DSB. And it has an E, not an A~
+1-698230780~What is the department this class is in?~XPOSSIBLE_ANSWERSX~CEC|CSE|ECE|TTT|~XCORRECT_ANSWERSX~1~You are taking a class in the department of Computer Science and Software Engineering~
+1-284097081~What is Professor Borror’s highest degree level?~XPOSSIBLE_ANSWERSX~Bachelor|Master|Doctorate|It’s a trap! She never went to college!|~XCORRECT_ANSWERSX~1~You could say Professor Borror is a MASTER at what she does...~
+1-1369504166~True or False: All CSE courses take place in McVey.~XPOSSIBLE_ANSWERSX~True|False|~XCORRECT_ANSWERSX~1~Don't forget you have a CSE class in Benton later today.~
+1-457518389~Which of the following vehicles does Professor Borror NOT know how to drive?~XPOSSIBLE_ANSWERSX~Boat|Airplane|Car|Motorcycle|~XCORRECT_ANSWERSX~0~Professor Borror can drive, even FLY, but can she swim...?~
+1-1755531686~What is the nearest dining location to McVey?~XPOSSIBLE_ANSWERSX~Bell Tower|Western|Maple Street|Garden|~XCORRECT_ANSWERSX~0~When you're hungry at McVey, you can often hear the bells ringing...~
+1-1816190394~What building is right next to McVey?~XPOSSIBLE_ANSWERSX~Garland|Benton|Upham|Armstrong|~XCORRECT_ANSWERSX~1~It's a map! And Benton is close by!~
+1-1204233891~In software engineering, it is good practice to have low ______.~XPOSSIBLE_ANSWERSX~Coupling|Confidence|Cohesion|Cowardice|~XCORRECT_ANSWERSX~0~It's taking a couple of minutes to low-d. Sorry typo i meant LOAD~
+1-1061624457~Which of the following is NOT a good documentation principle?~XPOSSIBLE_ANSWERSX~Tested|Collaborative|Scattered|Centralized|~XCORRECT_ANSWERSX~2~Dang it. My documentation is scattered all over the place! That's not good...~
+1-46730134~Which of the following is a structural diagram?~XPOSSIBLE_ANSWERSX~Class Diagram|Use Case Diagram|Activity Diagram|Sequence Diagram|~XCORRECT_ANSWERSX~0~Boooo! All my classes this semester are too STRUCTURED! WHY?!?!?!?!~
+1-1893673086~What is the stupid 0 credit hour class we have to take that makes us post on LinkedIn?~XPOSSIBLE_ANSWERSX~CSE 190|CEC 190|CYB 190|CEG 190|~XCORRECT_ANSWERSX~1~I feel like 190 of my CEC course are making me post on LinkedIn for some reason. It's so stupid!~
+2-1457786160~Which of the following is NOT one of Professor Borror’s research interests?~XPOSSIBLE_ANSWERSX~Model-Driven Software Engineering|Accessibility|Software Security and Visualization|Application Development|~XCORRECT_ANSWERSX~2~You know what would be crazy? If Professor Borror didn't care about security!~
+2-177764444~Who is Professor Borror’s main in Super Smash Bros?~XPOSSIBLE_ANSWERSX~Ganondorf|Incineroar|Samus|Kirby|~XCORRECT_ANSWERSX~2~Professor Borror LOVES Metroid. To the point she'd play it INSIDE Smash Bros...~
+2-1948828732~What is the address of McVey?~XPOSSIBLE_ANSWERSX~105 Tallawanda Rd|151 S Campus Ave|36 E High St|701 Western College Dr|~XCORRECT_ANSWERSX~0~Don't forget to attend your next class at McVey on Tallawanda!~
+2-1361294853~Which of the following courses is NOT a CSE course?~XPOSSIBLE_ANSWERSX~Introduction to Knowledge Representation|Digital Systems Design|Applied Cryptography|Advanced Database Systems|~XCORRECT_ANSWERSX~1~What?!?! Digital Systems isn't even a CSE course!~
+2-645784744~In Super Smash Bros Ultimate what button activates your final smash?~XPOSSIBLE_ANSWERSX~A|B|X|Y|~XCORRECT_ANSWERSX~1~Imagine wiping out your final exam with just the B button. That would be crazy...~
+2-2007244321~True or False: Professor Borror was an RA during her time at Miami.~XPOSSIBLE_ANSWERSX~True|False|~XCORRECT_ANSWERSX~0~Ugghh. Professor Borror said I was being too lound in my common room at night...~
+2-458531287~How many times did Professor Borror’s tooth chip fall out (so far)?~XPOSSIBLE_ANSWERSX~1|2|3|4|~XCORRECT_ANSWERSX~2~Remember when my tooth fell out? Must've happened like 3 years ago...~
+2-233816735~What is the second type of building you can unlock in Cookie Clicker?~XPOSSIBLE_ANSWERSX~Cursor|Farm|Mine|Grandma|~XCORRECT_ANSWERSX~3~I love it when my grandma bakes me cookies...~
+2-443375394~What does the HTTP code 418 give?~XPOSSIBLE_ANSWERSX~Not Found|I’m a teapot|Unauthorized|Bad request|~XCORRECT_ANSWERSX~1~I'm a little teapot short and stout!~
+2-1166739377~Which of the following is NOT a real IDE?~XPOSSIBLE_ANSWERSX~Visual Studio Code|NetBeans|Eclipse|FunCode|~XCORRECT_ANSWERSX~3~Coding is NOT FUN! IT'S NOT REAL!!!~
+2-806147805~Which of the following is NOT a real programming language?~XPOSSIBLE_ANSWERSX~Cobalt|Rust|Dunk|Ruby|~XCORRECT_ANSWERSX~2~Let's be honest. Programmers CAN'T dunk~
