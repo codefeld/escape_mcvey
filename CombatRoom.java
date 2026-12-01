@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Random;
+
 public class CombatRoom extends Room{
     private Exam exam;
 
@@ -6,16 +9,17 @@ public class CombatRoom extends Room{
         setExam(ex);
     }
 
-    public CombatRoom() {
-        Question q = new Question("How old am I?", 1, 3, "Think college kids.");
+    public CombatRoom(String def) {
+        System.out.println(def);
+        Question q = new Question("How old am I?", "1", 3, "Think college kids.");
         q.addAnswerOption("12");
         q.addAnswerOption("54");
         q.addAnswerOption("20");
-        Question q2 = new Question("What year is it?", 2, 2, "High as the sky");
+        Question q2 = new Question("What year is it?", "2", 2, "High as the sky");
         q2.addAnswerOption("1776");
         q2.addAnswerOption("2026");
         q2.addAnswerOption("1812");
-        Question q3 = new Question("Who is the professor?", 3, 1, "Check spelling");
+        Question q3 = new Question("Who is the professor?", "3", 1, "Check spelling");
         q3.addAnswerOption("Kaylynn Borror");
         q3.addAnswerOption("Kaylynn Boring");
         q3.addAnswerOption("Katelynn Border");
@@ -24,6 +28,20 @@ public class CombatRoom extends Room{
         e.addQuestion(q2);
         e.addQuestion(q3);
         this(1, 0, "Mysterious Room", e);
+    }
+
+    // 0 - Combat
+    // 1 - Boss
+    public CombatRoom() {
+        super(0, 6, "Combat Room");
+        setExam(new Exam());
+        ArrayList<Question> quests =  readFile(0);
+        Random r = new Random();
+        for (int i = 0; i < 4; i++) {
+            this.getExam().addQuestion(quests.get(r.nextInt(quests.size() - 1)));
+            //this.getExam().addQuestion(quests.get(0));
+        }
+
 
     }
 
@@ -61,7 +79,7 @@ public class CombatRoom extends Room{
             System.out.println("It's time for question " + (questionNum + 1) + ".");
             displayMessage(exam.getQuestion(questionNum));
             
-            askForHint(questionNum);
+            askForHint(questionNum, player);
 
             // Answer the question
             System.out.println("Enter your question answer as either \'1\', \'2\',\'3\', etc., etc. : ");
@@ -85,19 +103,19 @@ public class CombatRoom extends Room{
         System.out.println("You completed the exam! Time to leave.");
     }
 
-    public void askForHint(int questionNum) {
-        // if(player.getItemSize() > 0) {
+    public void askForHint(int questionNum, Player p) {
+        if(p.getStudyNotes(false) > 0) {
 
-        System.out.println("Would you like to use a study note?");
-        System.out.println("Type 1 for yes and 2 for no.");
-        int note = PlayerInput.makeChoice(2);
-        if(note == 1) {
-            System.out.println("You open your study note. It says...");
-            System.out.println(exam.getQuestion(questionNum).getHint());
-        } else {
-            System.out.println("You're too smart for a hint.");
+            System.out.println("Would you like to use a study note?");
+            System.out.println("Type 1 for yes and 2 for no.");
+            int note = PlayerInput.makeChoice(2);
+            if(note == 1) {
+                System.out.println("You open your study note. It says...");
+                System.out.println(exam.getQuestion(questionNum).getHint());
+            } else {
+                System.out.println("You're too smart for a hint.");
+            }
         }
-        // }
     }
 
     // Getters and Setters

@@ -3,18 +3,13 @@ import java.util.ArrayList;
 public class Question {
     // The written question
     private String questionText;
-    private int id;
+    private String id;
     private int numOptions;
     private String hint;
-
-    // The 3 potential answers
-    // private String answer1;
-    // private String answer2;
-    // private String answer3;
     private ArrayList<String> answers;
     
 
-    // the correct answer (1-3)
+    // the correct answer
     private int correctAnswer;
 
     // Constructors
@@ -26,7 +21,7 @@ public class Question {
      * @param correct The correct answer number (starting at 1)
      * @param h The study note hint
      */
-    public Question(String quest, String id, String correct, String h) {
+    public Question(String quest, String id, int correct, String h) {
         this.id = id;
         setQuestiontext(quest);
         // Call method to add answer options
@@ -39,12 +34,12 @@ public class Question {
      * The empty constructor
      */
     public Question(int id) {
-        this("", id, 1, "");
+        this("", "", 1, "");
     }
 
     // Methods
     /**    
-     * Gives a foramtted String of the Question in the following format:
+     * Gives a formatted String of the Question in the following format:
      * Question
      * 1. Answer1
      * 2. Answer2
@@ -68,7 +63,7 @@ public class Question {
      * @return If the answer was corrrect
      */
     public boolean answerQuestion(int answerNum) {
-        return answerNum == this.getCorrectAnswer();
+        return correctAnswer == this.getCorrectAnswer();
     }
 
     // Gettters and Setters
@@ -95,12 +90,9 @@ public class Question {
         return this.correctAnswer;
     }
 
-    // Get by answer number, not index
-    public String getAnswerOption(int num) {
-        return this.answers.get(num - 1);
-    }
-
     public void setCorrectAnswer(int answer) {
+        // // Only allow valid answer options 
+        // this.correctAnswer = answer;
         // Only allow valid answer options 
         if(answer > 0 && answer < this.answers.size()) {
             this.correctAnswer = answer;
@@ -108,14 +100,19 @@ public class Question {
             // Default
             this.correctAnswer = 1;
         }
-        
+    }
+
+
+    // Get by answer number, not index
+    public String getAnswerOption(int num) {
+        return this.answers.get(num - 1);
     }
 
     public int getNumOptions() {
         return this.numOptions;
     }
 
-    public int getID() {
+    public String getID() {
         return this.id;
     }
 

@@ -74,7 +74,7 @@ public abstract class Room {
             // 7. Hint
             String hint = remaining.substring(0, remaining.indexOf("~"));
             if (questionRoomType.equals("" + roomType)) {
-                Question temp = new Question(questionText, id, correctAnswer, hint);
+                Question temp = new Question(questionText, id, 1, hint);
                 for (String i : options) {
                     temp.addAnswerOption(i);
                 }

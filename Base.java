@@ -34,7 +34,7 @@ public class Base {
         if(i == 3){return new RewardRoom();}
         if(i == 0){return new PuzzleRoom();}
         if(i == 1){return new CombatRoom();}
-        if(i == 2){return new StudyRoom();}
+        //if(i == 2){return new StudyRoom();}
         return null;
     }
     
