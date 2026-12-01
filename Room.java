@@ -78,7 +78,7 @@ public abstract class Room {
                 for (String i : options) {
                     temp.addAnswerOption(i);
                 }
-                temp.setCorrectAnswer(Integer.parseInt(correctAnswer) + 1);
+            temp.setCorrectAnswer(Integer.parseInt(correctAnswer));
                 ret.add(temp);
             }
         }

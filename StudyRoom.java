@@ -1,33 +1,38 @@
 public class StudyRoom extends Room{
-    int floor;
-    Player player;
+    // int floor;
+    // Player player;
     
     public StudyRoom(Player player, int floor) {
-         this.player = player;
-         this.floor = floor;
+        //  this.player = player;
+        //  this.floor = floor;
     }
 
-    private boolean canStudy() {
+    public StudyRoom() {
+
+    }
+
+    private boolean canStudy(Player player) {
         if (player.getHappiness() < 2) {
             System.out.println("Ugh, this study room is occupied.");
             System.out.println("(Increase your happiness before studying)");
             return false;
         } else {
-            switch (floor) {
-                case 1: System.out.println("The study room is empty.");
-                case 2: System.out.println("Oh, someone forgot their notes");
-                    System.out.println("... bummer, it's for a different class.");
-                case 3: System.out.println("You find sheet of paper hidden under a chair...");
-                    System.out.println("Looks like a clean set of notes.");
-                    System.out.println("Sweet, its for that one class!");
-                    player.addStudyNote();
-            } 
+            // switch (floor) {
+            //     case 1: System.out.println("The study room is empty.");
+            //     case 2: System.out.println("Oh, someone forgot their notes");
+            //         System.out.println("... bummer, it's for a different class.");
+            //     case 3: System.out.println("You find sheet of paper hidden under a chair...");
+            //         System.out.println("Looks like a clean set of notes.");
+            //         System.out.println("Sweet, its for that one class!");
+            //         player.addStudyNote();
+            // } 
+            System.out.println("The study room is empty.");
             System.out.println();
         }
         return true;
     }
 
-    private void study() {
+    private void study(Player player) {
         System.out.println("Studying....");
         System.out.println("(-1 happiness)");
         player.setHappiness(player.getHappiness() - 1);
@@ -43,8 +48,8 @@ public class StudyRoom extends Room{
 
     @Override
     public void runRoom(Player player) {
-        if (canStudy()) {
-            study();
+        if (canStudy(player)) {
+            study(player);
         }
         System.out.println("You exit the study room, into McVey.");
     }

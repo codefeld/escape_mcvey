@@ -96,7 +96,8 @@ public class CombatRoom extends Room{
             // Answer the question
             System.out.println("Enter your question answer as either \'1\', \'2\',\'3\', etc.: ");
             // Double check if use PlayerINput.makeChoice() or object like I did here
-            boolean correct = exam.getQuestion(questionNum).answerQuestion(PlayerInput.makeChoice(3));
+            boolean correct = exam.getQuestion(questionNum).answerQuestion(PlayerInput.makeChoice(exam.getQuestion(questionNum).getNumOptions()));
+            System.out.println("Correct answer" + exam.getQuestion(questionNum).getCorrectAnswer());
 
             if(correct) {
                 System.out.println("That's correct, smarty pants!\n");

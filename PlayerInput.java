@@ -26,6 +26,7 @@ public class PlayerInput {
             }
         }
 
+        System.out.println("Num ansmerwed: " + num);
         return num;
         
        

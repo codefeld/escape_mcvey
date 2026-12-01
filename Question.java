@@ -63,7 +63,7 @@ public class Question {
      * @return If the answer was corrrect
      */
     public boolean answerQuestion(int answerNum) {
-        return correctAnswer == this.getCorrectAnswer();
+        return answerNum == this.getCorrectAnswer();
     }
 
     // Gettters and Setters
