@@ -9,6 +9,9 @@ public class GameRun {
         int textNum = 0;
         while (lose(p) == false) {
             ArrayList<Room> floor1 = Base.addFloor();
+            BossRoom b1 = new BossRoom();
+            //b1.setBossName("Mr. Trickster");
+            //floor1.add()
             for(Room r: floor1){
                 r.runRoom(p);
                 p.displayStats();

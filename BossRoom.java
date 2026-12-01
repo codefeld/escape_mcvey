@@ -22,6 +22,16 @@ public class BossRoom extends CombatRoom {
 
     public BossRoom() {
         super(2);
+        String[] arr = {"Ha! You'll never get this question.", 
+            "To tree or not to tree, that is the binary question.", 
+            "I'll get you my little preety, and you're little quiz too!",
+            "Boo, you suck!",
+            "This next one 'll knock ya socks off.",
+            "Ay, I'm walkin' here!",
+            "Wow, these developers are really running out of ideas, huh!",
+            "Yep, they're just doing 4th wall breaks now.",
+            "Honestly, it's better than whatever those \"jokes\" were supposed to be."};
+        this.quips = arr;
     }
 
     /**    

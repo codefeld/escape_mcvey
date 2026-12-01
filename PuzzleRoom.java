@@ -103,8 +103,8 @@ public class PuzzleRoom extends Room {
 		System.out.println("2) " + scenarioOption2.getTaskDesc());
 		System.out.println("Select the number of the option that fits your destiny: ");
 		int userSelection = PlayerInput.makeChoice(2);
-		PuzzleOption selectedOption = getScenarioOption(userSelection);
-		System.out.println("You have chosen Option " + Integer.toString(userSelection + 1) + ".");
+		PuzzleOption selectedOption = getScenarioOption(userSelection - 1);
+		System.out.println("You have chosen Option " + Integer.toString(userSelection) + ".");
 		selectedOption.resolveOption(player);
 		System.out.println("Good job in this room. Let's see if you made the right call...");
 	}

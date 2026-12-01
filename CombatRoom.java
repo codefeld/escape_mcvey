@@ -49,7 +49,7 @@ public class CombatRoom extends Room{
         super(1, 6, "Combat Room");
         setExam(new Exam());
         ArrayList<Question> quests =  readFile(type);
-        System.out.println("Quest list size: " + quests.size());
+        //System.out.println("Quest list size: " + quests.size());
         Random r = new Random();
         for (int i = 0; i < 4; i++) {
             this.getExam().addQuestion(quests.get(r.nextInt(quests.size())));
@@ -125,6 +125,7 @@ public class CombatRoom extends Room{
             if(note == 1) {
                 System.out.println("You open your study note. It says...");
                 System.out.println(exam.getQuestion(questionNum).getHint());
+                p.removeStudyNote();
             } else {
                 System.out.println("You're too smart for a hint.");
             }
