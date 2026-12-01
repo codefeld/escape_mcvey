@@ -28,8 +28,15 @@ public class StudyRoom extends Room{
             // } 
             System.out.println("The study room is empty.");
             System.out.println();
+        } 
+
+        System.out.println("You're in a study room. Would you like to study?");
+        System.out.println("Type 1 for yes and 2 for no: ");
+        int choice = PlayerInput.makeChoice(2);
+        if(choice == 1) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     private void study(Player player) {
@@ -49,7 +56,8 @@ public class StudyRoom extends Room{
     @Override
     public void runRoom(Player player) {
         System.out.println("|-----------------------------------|");
-        
+
+
         if (canStudy(player)) {
             study(player);
         }

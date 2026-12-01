@@ -57,7 +57,7 @@ public class GameRun {
             beatFloor(2);
             ArrayList<Room> floor3 = Base.addFloor();
             BossRoom b3 = new BossRoom();
-            b3.setBossName("Kaylynn Borror");
+            b3.setBossName("Kaylynn Borror, Destroyer of Borrdom");
             floor3.add(b3);
             for(Room r: floor3){
                 r.runRoom(p);
@@ -78,6 +78,8 @@ public class GameRun {
                 break;
             }
             outro();
+            p.setGpa(0);
+           
         }
     }
 
@@ -157,6 +159,7 @@ public class GameRun {
     }
 
     public static void beatFloor(int floorNum) {
+        System.out.println("*************************************");
         if (floorNum == 1) {
             System.out.println("You've made it through the first floor! It definitely won't get harder from here...");
             System.out.println("Welcome to the second floor, where you get to do it all over again but it's trickier!");
@@ -165,5 +168,6 @@ public class GameRun {
             System.out.println("You conquered the second floor! Let's see if you can keep it up for one last floor...");
             System.out.println("Welcome to the third floor, you've almost graduated from Miami!");
         }
+        System.out.println("*************************************");
     }
 }

@@ -58,8 +58,10 @@ public class Player {
     }
 
     public void displayStats() {
+        System.out.println("//-----------------------\\\\");
         System.out.println("You're hanging in there!");
-        String str = String.format("GPA: %.2f\nHappiness: %d\nCreditHours: %f\nStudy Notes: %d\n", this.getGpa(), this.getHappiness(), this.creditHours, this.studyNotes);
+        String str = String.format("GPA: %.2f\nHappiness: %d\nCreditHours: %f\nStudy Notes: %d", this.getGpa(), this.getHappiness(), this.creditHours, this.studyNotes);
         System.out.println(str);
+        System.out.println("\\\\-----------------------//");
     }
 }
